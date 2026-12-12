@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Tone.js for gentle synthesized chimes & celebration sound effects (no external audio URLs) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- heic2any for automatic iPhone .HEIC/.HEIF photo conversion in browsers -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -73,7 +75,67 @@
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, #FFF7F5 0%, #F9EFEA 45%, #F4E6E2 100%);
+      background: linear-gradient(180deg, #3B2848 0%, #8C4A64 26%, #E27A6E 54%, #F7B580 76%, #FCE0A6 100%);
+    }
+
+    @keyframes waveFlow {
+      0%, 100% { transform: translateX(0px) scaleY(1); }
+      50% { transform: translateX(-18px) scaleY(1.06); }
+    }
+    @keyframes waveShore {
+      0%, 100% { transform: translateY(0px); opacity: 0.72; }
+      50% { transform: translateY(5px); opacity: 0.92; }
+    }
+    @keyframes sunGlowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes shimmerWater {
+      0%, 100% { opacity: 0.35; transform: scaleX(0.92); }
+      50% { opacity: 0.85; transform: scaleX(1.08); }
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-30px); }
+      50% { transform: translateX(30px); }
+      100% { transform: translateX(-30px); }
+    }
+    @keyframes breezeSway {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.4deg); }
+    }
+    @keyframes hairBreeze {
+      0%, 100% { transform: skewX(0deg) rotate(0deg); }
+      50% { transform: skewX(-4deg) rotate(-2deg); }
+    }
+    @keyframes grassSway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .sun-glow {
+      transform-origin: center;
+      animation: sunGlowPulse 6s ease-in-out infinite;
+    }
+    .cloud-drift-1 { animation: cloudDrift 28s ease-in-out infinite; }
+    .cloud-drift-2 { animation: cloudDrift 36s ease-in-out infinite reverse; }
+    .wave-layer-1 { animation: waveFlow 7s ease-in-out infinite; }
+    .wave-layer-2 { animation: waveFlow 9s ease-in-out infinite reverse; }
+    .shore-foam { animation: waveShore 5.5s ease-in-out infinite; }
+    .water-shimmer {
+      transform-origin: center;
+      animation: shimmerWater 4s ease-in-out infinite;
+    }
+    .couple-sway {
+      transform-origin: 50% 100%;
+      animation: breezeSway 6.5s ease-in-out infinite;
+    }
+    .hair-flutter {
+      transform-origin: top center;
+      animation: hairBreeze 3.8s ease-in-out infinite;
+    }
+    .beach-grass {
+      transform-origin: bottom center;
+      animation: grassSway 4.2s ease-in-out infinite;
     }
 
     .floating-item {
@@ -112,12 +174,12 @@
       right: 0;
       bottom: -10px;
       height: 12px;
-      background: linear-gradient(135deg, #FBF6F2 50%, transparent 50%),
-                  linear-gradient(225deg, #FBF6F2 50%, transparent 50%);
+      background: linear-gradient(135deg, rgba(251, 246, 242, 0.88) 50%, transparent 50%),
+                  linear-gradient(225deg, rgba(251, 246, 242, 0.88) 50%, transparent 50%);
       background-position: top left;
       background-size: 20px 12px;
       background-repeat: repeat-x;
-      filter: drop-shadow(0 4px 4px rgba(107, 29, 47, 0.05));
+      filter: drop-shadow(0 4px 4px rgba(107, 29, 47, 0.08));
     }
 
     /* Wrong passcode shake animation */
@@ -199,8 +261,155 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between relative selection:bg-rose-200 selection:text-rosewood">
 
-  <!-- Ambient Floating Hearts & Flowers Background -->
-  <div id="ambient-bg" class="ambient-bg" aria-hidden="true"></div>
+  <!-- Alive Sunset Beach Hugging Illustration + Ambient Floating Hearts Background -->
+  <div id="ambient-bg" class="ambient-bg" aria-hidden="true">
+    <svg id="sunset-beach-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full object-cover">
+      <defs>
+        <linearGradient id="sunsetSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#352142" />
+          <stop offset="28%" stop-color="#844360" />
+          <stop offset="52%" stop-color="#DE7268" />
+          <stop offset="68%" stop-color="#F7B27B" />
+          <stop offset="76%" stop-color="#FDE1A9" />
+        </linearGradient>
+
+        <radialGradient id="sunHaloGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFDF5" stop-opacity="1" />
+          <stop offset="28%" stop-color="#FFE6A3" stop-opacity="0.88" />
+          <stop offset="60%" stop-color="#FF9E6D" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#FF9E6D" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9A4E68" />
+          <stop offset="45%" stop-color="#6B3A5B" />
+          <stop offset="100%" stop-color="#4A2B48" />
+        </linearGradient>
+
+        <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C88A78" />
+          <stop offset="35%" stop-color="#9E625D" />
+          <stop offset="100%" stop-color="#58323B" />
+        </linearGradient>
+
+        <linearGradient id="silhouetteGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#341926" />
+          <stop offset="100%" stop-color="#1E0D16" />
+        </linearGradient>
+      </defs>
+
+      <!-- Sky Backdrop -->
+      <rect width="1440" height="630" fill="url(#sunsetSkyGrad)" />
+
+      <!-- Soft Twinkling Evening Stars in Upper Sky -->
+      <g fill="#FFF7E8" opacity="0.55">
+        <circle cx="180" cy="85" r="1.8" />
+        <circle cx="340" cy="55" r="1.4" />
+        <circle cx="520" cy="95" r="2" />
+        <circle cx="960" cy="70" r="1.7" />
+        <circle cx="1140" cy="110" r="2.1" />
+        <circle cx="1310" cy="60" r="1.5" />
+      </g>
+
+      <!-- Setting Sun & Glowing Halo -->
+      <g class="sun-glow">
+        <circle cx="720" cy="520" r="250" fill="url(#sunHaloGrad)" />
+        <circle cx="720" cy="525" r="64" fill="#FFF7DC" />
+      </g>
+
+      <!-- Drifting Pastel Sunset Clouds -->
+      <g class="cloud-drift-1" opacity="0.42">
+        <path d="M160 280 Q210 255 270 272 Q330 250 390 275 Q440 285 410 300 H150 Q125 292 160 280 Z" fill="#F9B59B" />
+        <path d="M980 230 Q1040 205 1110 225 Q1170 205 1230 230 Q1270 245 1230 255 H970 Q940 245 980 230 Z" fill="#F7A694" />
+      </g>
+      <g class="cloud-drift-2" opacity="0.32">
+        <path d="M470 365 Q520 348 575 362 Q620 350 655 368 Q680 378 645 384 H465 Q440 376 470 365 Z" fill="#FFD3A8" />
+        <path d="M820 340 Q875 322 930 338 Q975 326 1015 344 Q1035 355 1005 362 H815 Q790 352 820 340 Z" fill="#FFD3A8" />
+      </g>
+
+      <!-- Distant Birds Flying Across the Sunset -->
+      <g fill="none" stroke="#421F30" stroke-width="2" stroke-linecap="round" opacity="0.55">
+        <path d="M580 410 Q588 402 595 410 Q602 402 610 410" />
+        <path d="M625 392 Q631 386 637 392 Q643 386 649 392" />
+        <path d="M845 425 Q851 419 857 425 Q863 419 869 425" />
+      </g>
+
+      <!-- Ocean Horizon -->
+      <rect x="0" y="545" width="1440" height="150" fill="url(#oceanGrad)" />
+
+      <!-- Shimmering Sun Reflection on the Ocean -->
+      <g class="water-shimmer" fill="#FFE6A8">
+        <ellipse cx="720" cy="558" rx="75" ry="4" opacity="0.8" />
+        <ellipse cx="720" cy="574" rx="105" ry="5" opacity="0.65" />
+        <ellipse cx="715" cy="593" rx="135" ry="6" opacity="0.55" />
+        <ellipse cx="725" cy="614" rx="165" ry="7" opacity="0.45" />
+        <ellipse cx="718" cy="638" rx="190" ry="7" opacity="0.35" />
+      </g>
+
+      <!-- Gentle Animated Ocean Waves -->
+      <path class="wave-layer-1" d="M-40 585 Q180 576 380 586 T780 584 T1180 586 T1500 582" fill="none" stroke="#E5989B" stroke-width="2.2" opacity="0.45" />
+      <path class="wave-layer-2" d="M-40 618 Q220 608 460 619 T920 617 T1360 620 T1500 615" fill="none" stroke="#F4B8A8" stroke-width="2.5" opacity="0.4" />
+      <path class="wave-layer-1" d="M-40 652 Q260 642 540 654 T1060 651 T1500 655" fill="none" stroke="#FFD6BA" stroke-width="3" opacity="0.45" />
+
+      <!-- Sandy Beach Shore -->
+      <path d="M0 675 Q380 658 740 672 T1440 665 V900 H0 Z" fill="url(#sandGrad)" />
+
+      <!-- Soft Seafoam Washing onto the Shore -->
+      <path class="shore-foam" d="M-20 678 Q360 662 740 676 T1460 668" fill="none" stroke="#FFE9D6" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+
+      <!-- Artistic Drawing of Couple Hugging on the Beach at Sunset -->
+      <g class="couple-sway" transform="translate(720, 775)">
+        <!-- Warm Rim-Light Aura Behind the Hugging Couple -->
+        <ellipse cx="0" cy="-95" rx="58" ry="95" fill="#FFCE96" opacity="0.22" />
+        <!-- Soft Ground Shadow on the Sand -->
+        <ellipse cx="4" cy="6" rx="68" ry="12" fill="#2A111A" opacity="0.48" />
+
+        <!-- Partner 1 (Left, slightly taller, leaning in warmly) -->
+        <g fill="url(#silhouetteGrad)">
+          <!-- Legs / Trousers -->
+          <path d="M-30 -68 L-34 2 Q-34 6 -27 6 L-21 6 L-15 -56 L-10 6 L-3 6 Q2 6 1 1 L-4 -68 Z" />
+          <!-- Torso leaning right into embrace -->
+          <path d="M-34 -138 Q-38 -105 -32 -66 L-2 -66 Q5 -102 0 -138 Q-17 -146 -34 -138 Z" />
+          <!-- Head tilted tenderly toward partner -->
+          <circle cx="-13" cy="-157" r="14.5" />
+          <!-- Arm wrapped lovingly around her waist/back -->
+          <path d="M-24 -128 Q6 -124 24 -106 Q28 -100 21 -96 Q2 -108 -24 -114 Z" fill="#29121D" />
+        </g>
+
+        <!-- Partner 2 (Right, hugging close with flowing dress & wind-blown hair) -->
+        <g fill="url(#silhouetteGrad)">
+          <!-- Legs -->
+          <path d="M6 -52 L4 4 Q4 7 9 7 L14 7 L17 -46 L21 7 L26 7 Q30 7 29 3 L25 -52 Z" />
+          <!-- Flowing Sundress Silhouette -->
+          <path d="M0 -130 Q-4 -95 -8 -44 Q14 -38 38 -45 Q30 -92 24 -130 Q12 -136 0 -130 Z" />
+          <!-- Head resting against his shoulder -->
+          <circle cx="8" cy="-148" r="13.5" />
+          <!-- Flowing Hair in the Ocean Breeze -->
+          <path class="hair-flutter" d="M11 -160 Q28 -156 35 -134 Q40 -116 32 -102 Q25 -114 20 -132 Q15 -144 8 -148 Z" fill="#26101B" />
+          <!-- Arm reaching up around his neck/shoulder -->
+          <path d="M12 -124 Q-6 -136 -18 -144 Q-22 -140 -16 -134 Q-4 -122 10 -114 Z" fill="#2B131E" />
+        </g>
+
+        <!-- Subtle Golden Sunset Rim-Light Strokes Along Their Silhouettes -->
+        <path d="M-27 -158 Q-29 -148 -24 -143" fill="none" stroke="#FFD699" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+        <path d="M21 -148 Q26 -136 24 -120" fill="none" stroke="#FFD699" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+      </g>
+
+      <!-- Foreground Swaying Beach Grass Silhouettes (Left & Right Corners) -->
+      <g fill="none" stroke="#241018" stroke-linecap="round" opacity="0.75">
+        <path class="beach-grass" d="M65 900 Q55 830 35 785" stroke-width="3.5" />
+        <path class="beach-grass" style="animation-delay: 0.5s" d="M82 900 Q88 820 108 775" stroke-width="3" />
+        <path class="beach-grass" style="animation-delay: 1s" d="M100 900 Q112 840 135 805" stroke-width="2.5" />
+
+        <path class="beach-grass" style="animation-delay: 0.3s" d="M1340 900 Q1328 830 1305 785" stroke-width="3.2" />
+        <path class="beach-grass" style="animation-delay: 0.8s" d="M1360 900 Q1368 815 1388 770" stroke-width="3.5" />
+        <path class="beach-grass" style="animation-delay: 1.2s" d="M1380 900 Q1395 845 1415 810" stroke-width="2.5" />
+      </g>
+    </svg>
+
+    <!-- Floating Hearts & Golden Fireflies Container -->
+    <div id="floating-particles-layer" class="absolute inset-0 pointer-events-none"></div>
+  </div>
 
   <!-- Confetti Canvas Overlay -->
   <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
@@ -239,7 +448,7 @@
          STEP 1: SECRET PASSCODE LOCK SCREEN (Inspired by Screenshot)
     ========================================================== -->
     <section id="step-1-lock" class="w-full max-w-md mx-auto transition-all duration-700">
-      <div id="lock-card" class="bg-[#FBF6F2] rounded-t-3xl rounded-b-xl shadow-[0_20px_50px_rgba(107,29,47,0.12)] border border-rose-100/80 overflow-visible scallop-bottom">
+      <div id="lock-card" class="bg-[#FBF6F2]/88 backdrop-blur-md rounded-t-3xl rounded-b-xl shadow-[0_20px_50px_rgba(40,12,24,0.28)] border border-white/70 overflow-visible scallop-bottom">
         <!-- Deep Burgundy Top Accent Bar -->
         <div class="h-3 w-full bg-gradient-to-r from-[#5A1626] via-[#7A2237] to-[#5A1626] rounded-t-3xl"></div>
 
@@ -410,15 +619,15 @@
          STEP 3: TYPEWRITER LOVE NOTES SEQUENCE (Inspired by Video)
     ========================================================== -->
     <section id="step-3-typewriter" class="hidden w-full max-w-xl mx-auto text-center px-4 transition-all duration-700 opacity-0">
-      <div class="min-h-[260px] flex flex-col items-center justify-center">
+      <div class="min-h-[260px] flex flex-col items-center justify-center bg-white/80 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(40,12,24,0.22)] border border-white/80">
         <p id="typewriter-text" class="text-2xl sm:text-3xl md:text-4xl font-medium text-[#5A2A34] tracking-tight leading-relaxed cursor-blink min-h-[3.5rem]"></p>
 
-        <div class="mt-10 flex items-center gap-4">
-          <button id="typewriter-next-btn" type="button" class="px-6 py-2.5 rounded-full bg-white/85 hover:bg-white text-rosewood text-sm font-semibold shadow-sm border border-rose-200/80 transition active:scale-95 opacity-0 pointer-events-none">
+        <div class="mt-8 flex items-center gap-4">
+          <button id="typewriter-next-btn" type="button" class="px-6 py-2.5 rounded-full bg-rose-100/90 hover:bg-rose-200 text-rosewood text-sm font-semibold shadow-sm border border-rose-200/80 transition active:scale-95 opacity-0 pointer-events-none">
             Continue ✨
           </button>
         </div>
-        <p class="mt-4 text-xs text-rosewood/50">Tap anywhere or click Continue</p>
+        <p class="mt-4 text-xs text-rosewood/65">Tap anywhere or click Continue</p>
       </div>
     </section>
 
@@ -465,8 +674,8 @@
          STEP 5: POLAROID MEMORY SCRAPBOOK & LOVE LETTER (Video End)
     ========================================================== -->
     <section id="step-5-scrapbook" class="hidden w-full max-w-4xl mx-auto transition-all duration-700 opacity-0">
-      <div class="text-center mb-8 sm:mb-10">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100/80 text-rosewood text-xs font-semibold mb-2">
+      <div class="text-center mb-8 sm:mb-10 bg-white/75 backdrop-blur-md rounded-3xl py-5 px-6 max-w-xl mx-auto border border-white/70 shadow-lg">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100/90 text-rosewood text-xs font-semibold mb-2">
           Our Little Scrapbook 💕
         </span>
         <h2 class="font-script text-4xl sm:text-5xl font-bold text-rosewood">
@@ -480,7 +689,7 @@
       </div>
 
       <!-- Final Love Letter Card -->
-      <div class="max-w-2xl mx-auto bg-[#FFFDFB] rounded-3xl p-7 sm:p-10 shadow-[0_20px_50px_rgba(107,29,47,0.1)] border border-rose-100 relative">
+      <div class="max-w-2xl mx-auto bg-[#FFFDFB]/90 backdrop-blur-md rounded-3xl p-7 sm:p-10 shadow-[0_20px_50px_rgba(40,12,24,0.24)] border border-white relative">
         <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-rose-100 text-rosewood px-4 py-1 rounded-full text-xs font-semibold shadow-sm">
           💌 A Note For You
         </div>
@@ -507,6 +716,44 @@
     </section>
 
   </main>
+
+  <!-- =========================================================
+       ADMIN CODE GATE MODAL FOR CUSTOMIZE GIFT (CODE: 5044640)
+  ========================================================== -->
+  <div id="admin-gate-modal" class="fixed inset-0 bg-black/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div id="admin-gate-card" class="w-full max-w-sm bg-[#FFFDFB] rounded-3xl p-6 sm:p-7 shadow-2xl border border-rose-100 text-center">
+      <div class="mx-auto mb-3 w-12 h-12 rounded-2xl bg-rose-100 text-rosewood flex items-center justify-center text-xl shadow-inner">
+        🔐
+      </div>
+      <h3 class="font-bold text-rosewood text-lg">Editor Access Code</h3>
+      <p class="text-xs text-rosewood/75 mt-1 mb-5">
+        Enter the 7-digit creator code to customize this gift
+      </p>
+
+      <form id="admin-gate-form" class="space-y-4">
+        <input
+          id="admin-code-input"
+          type="password"
+          inputmode="numeric"
+          maxlength="7"
+          placeholder="•••••••"
+          autocomplete="off"
+          class="w-full px-4 py-3 text-center text-xl font-mono tracking-[0.35em] text-rosewood bg-rose-50/60 border-2 border-rose-200 rounded-2xl focus:outline-none focus:border-rosewood focus:bg-white transition"
+        />
+        <p id="admin-gate-error" class="text-xs font-medium text-rose-600 hidden">
+          Incorrect access code. Please try again!
+        </p>
+        <div class="flex items-center gap-2.5 pt-1">
+          <button id="admin-gate-cancel" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rosewood text-xs font-semibold transition">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rosewood hover:bg-burgundy text-white text-xs font-semibold shadow-md transition">
+            Unlock Editor ✨
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- =========================================================
        CUSTOMIZE / EDIT GIFT SLIDE-OVER DRAWER
@@ -607,154 +854,188 @@
 
   <script>
     /*************************************************************************
-     * 1. DEFAULT GIFT DATA & STATE MANAGEMENT (LOCALSTORAGE + EMBEDDED EXPORT)
+     * 1. DEFAULT GIFT DATA, PERSISTENCE & AUDIO HELPERS
      *************************************************************************/
+    const STORAGE_KEY = "birthday_love_gift_v1";
+
     const DEFAULT_GIFT_DATA = {
       passcode: "123456",
-      hint: "Try 123456 (or tap 'Customize Gift' in the top right!)",
+      hint: "Try 123456 (or edit in Customize Gift!)",
       lockSubtitle: "to my favorite person",
       nickname: "My Gem",
       typewriterLines: [
-        "hi my gem 💎💕",
+        "hi my gem 💕",
         "I made you something special...",
-        "ready? (make sure your heart is ready 😉)"
+        "ready? take a deep breath ✨"
       ],
       scratchMessage: "you're my favorite person",
       memories: [
         {
-          id: 1,
+          image: "",
+          illustrationType: "sunset",
           caption: "I still think about that night you stayed up until I finally exhaled.",
-          rotation: "-2deg",
-          image: "", // Empty uses the romantic illustrated SVG fallback
-          illustrationType: "stargazing"
+          rotation: "-2deg"
         },
         {
-          id: 2,
-          caption: "Then you sent that dumb little check-in text before my meeting.",
-          rotation: "2.5deg",
           image: "",
-          illustrationType: "sunset"
-        },
-        {
-          id: 3,
+          illustrationType: "cozy",
           caption: "You made tea, rubbed my back, and let the silence do its thing.",
-          rotation: "-1.5deg",
+          rotation: "2deg"
+        },
+        {
           image: "",
-          illustrationType: "cozy"
+          illustrationType: "stargazing",
+          caption: "Then you sent that dumb little check-in text before my meeting.",
+          rotation: "-1.5deg"
         }
       ],
-      letterBody: "Happy birthday to the person who makes every ordinary day feel magical. Thank you for your laugh, your warmth, and every late-night talk. You are truly my favorite person in the world—here’s to celebrating you today and always!",
+      letterBody: "Happy birthday to the person who makes every ordinary day feel magical. Thank you for your laugh, your kindness, and every late-night talk. Here’s to many more birthdays together!",
       letterSignoff: "Forever yours ❤️"
     };
 
-    // Allow exported single-file downloads to embed custom data directly
-    const EMBEDDED_GIFT_DATA = window.__CUSTOM_GIFT_DATA__ || null;
+    function loadGiftData() {
+      if (window.__CUSTOM_GIFT_DATA__) {
+        return JSON.parse(JSON.stringify(window.__CUSTOM_GIFT_DATA__));
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return Object.assign(JSON.parse(JSON.stringify(DEFAULT_GIFT_DATA)), JSON.parse(saved));
+        }
+      } catch (err) {
+        console.warn("Could not read saved gift data:", err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_GIFT_DATA));
+    }
 
     let giftData = loadGiftData();
     let currentStep = 1;
     let soundEnabled = false;
     let synth = null;
 
-    function loadGiftData() {
-      if (EMBEDDED_GIFT_DATA) return JSON.parse(JSON.stringify(EMBEDDED_GIFT_DATA));
-      try {
-        const saved = localStorage.getItem("cute_birthday_gift_v1");
-        if (saved) {
-          return { ...DEFAULT_GIFT_DATA, ...JSON.parse(saved) };
-        }
-      } catch (e) {
-        console.warn("Could not read localStorage:", e);
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_GIFT_DATA));
-    }
-
     function saveGiftData() {
       try {
-        localStorage.setItem("cute_birthday_gift_v1", JSON.stringify(giftData));
-      } catch (e) {
-        showToast("Storage full (try smaller images), applied for this session!");
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(giftData));
+        return true;
+      } catch (err) {
+        console.warn("Storage quota exceeded or unavailable:", err);
+        showToast("⚠️ Photo too large for browser storage — use Download Gift to keep it!");
+        return false;
       }
     }
 
-    function showToast(message) {
+    function showToast(msg) {
       const toast = document.getElementById("toast-msg");
-      toast.textContent = message;
-      toast.classList.remove("opacity-0", "translate-y-2");
-      toast.classList.add("opacity-100", "translate-y-0");
-      setTimeout(() => {
-        toast.classList.remove("opacity-100", "translate-y-0");
-        toast.classList.add("opacity-0", "translate-y-2");
-      }, 2800);
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2600);
     }
 
-    /*************************************************************************
-     * 2. GENTLE SYNTHESIZED CHIMES (TONE.JS - NO EXTERNAL AUDIO FILES)
-     *************************************************************************/
     function playChime(notes = ["C5", "E5", "G5"], duration = "8n") {
       if (!soundEnabled || typeof Tone === "undefined") return;
       try {
-        if (Tone.context.state !== "running") {
-          Tone.start();
-        }
         if (!synth) {
           synth = new Tone.PolySynth(Tone.Synth, {
             oscillator: { type: "sine" },
-            envelope: { attack: 0.02, decay: 0.25, sustain: 0.1, release: 0.8 }
+            envelope: { attack: 0.02, decay: 0.2, sustain: 0.1, release: 0.8 }
           }).toDestination();
           synth.volume.value = -10;
         }
         const now = Tone.now();
-        notes.forEach((note, idx) => {
-          synth.triggerAttackRelease(note, duration, now + idx * 0.09);
+        notes.forEach((note, i) => {
+          synth.triggerAttackRelease(note, duration, now + i * 0.09);
         });
       } catch (e) {
-        // Ignore audio errors if blocked
+        // Ignore audio context errors before user interaction
       }
     }
 
-    document.getElementById("sound-toggle-btn").addEventListener("click", () => {
+    document.getElementById("sound-toggle-btn").addEventListener("click", async () => {
       soundEnabled = !soundEnabled;
       document.getElementById("sound-icon-on").classList.toggle("hidden", !soundEnabled);
       document.getElementById("sound-icon-off").classList.toggle("hidden", soundEnabled);
-      if (soundEnabled) {
+      if (soundEnabled && typeof Tone !== "undefined") {
+        await Tone.start();
         playChime(["E5", "G5", "B5"]);
-        showToast("Gentle chimes enabled 🎵");
-      } else {
-        showToast("Sound muted");
+        showToast("Gentle chimes enabled 🔔");
       }
     });
 
+    function applyGiftDataToUI() {
+      document.getElementById("lock-subtitle-display").textContent = giftData.lockSubtitle || "to my favorite person";
+      document.getElementById("lock-hint-text").textContent = `Hint: ${giftData.hint || "123456"}`;
+      document.getElementById("cake-nickname-display").textContent = giftData.nickname || "My Gem";
+      document.getElementById("scratch-reveal-text").textContent = giftData.scratchMessage || "you're my favorite person";
+      document.getElementById("final-letter-body").textContent = giftData.letterBody || DEFAULT_GIFT_DATA.letterBody;
+      document.getElementById("final-letter-signoff").textContent = giftData.letterSignoff || "Forever yours ❤️";
+      renderPolaroids();
+    }
+
+    document.getElementById("celebrate-again-btn").addEventListener("click", () => {
+      playChime(["C5", "E5", "G5", "C6"]);
+      launchConfetti(140);
+    });
+
+    document.getElementById("replay-all-btn").addEventListener("click", () => {
+      candlesBlown = false;
+      document.querySelectorAll(".candle-flame").forEach((fl) => fl.classList.remove("hidden"));
+      document.querySelectorAll(".candle-smoke").forEach((sm) => {
+        sm.classList.add("hidden");
+        sm.classList.remove("smoke-puff");
+      });
+      const heading = document.getElementById("cake-birthday-heading");
+      heading.classList.add("opacity-0", "translate-y-2");
+      heading.classList.remove("opacity-100", "translate-y-0");
+      document.getElementById("cake-badge-text").textContent = "Make a wish & blow out the candles!";
+      document.getElementById("blow-candles-btn").classList.remove("hidden");
+      document.getElementById("cake-next-btn").classList.add("hidden");
+
+      pinBoxes.forEach((b) => {
+        b.value = "";
+        b.classList.remove("border-emerald-500", "bg-emerald-50/60");
+      });
+      document.getElementById("padlock-shackle").removeAttribute("transform");
+      goToStep(1);
+      setTimeout(() => pinBoxes[0].focus(), 100);
+    });
+
     /*************************************************************************
-     * 3. AMBIENT FLOATING HEARTS & TULIP FLOWERS BACKGROUND
+     * 3. AMBIENT FLOATING HEARTS & GOLDEN FIREFLIES OVER SUNSET BEACH
      *************************************************************************/
     function initAmbientBackground() {
-      const container = document.getElementById("ambient-bg");
+      const container = document.getElementById("floating-particles-layer");
       container.innerHTML = "";
-      const itemsCount = 22;
+      const itemsCount = 26;
 
       for (let i = 0; i < itemsCount; i++) {
         const el = document.createElement("div");
         el.className = "floating-item";
-        const isHeart = i % 3 !== 0;
+        const isHeart = i % 3 === 0;
         const left = Math.random() * 100;
-        const duration = 12 + Math.random() * 12;
-        const delay = -Math.random() * 15;
-        const drift = (Math.random() - 0.5) * 60;
-        const size = 14 + Math.random() * 14;
+        const duration = 12 + Math.random() * 14;
+        const delay = -Math.random() * 16;
+        const drift = (Math.random() - 0.5) * 70;
+        const size = isHeart ? 12 + Math.random() * 10 : 5 + Math.random() * 6;
 
         el.style.left = `${left}%`;
         el.style.setProperty("--duration", `${duration}s`);
         el.style.setProperty("--delay", `${delay}s`);
         el.style.setProperty("--drift", `${drift}px`);
-        el.style.setProperty("--max-opacity", (0.22 + Math.random() * 0.22).toFixed(2));
+        el.style.setProperty("--max-opacity", (0.35 + Math.random() * 0.35).toFixed(2));
         el.style.width = `${size}px`;
         el.style.height = `${size}px`;
 
         if (isHeart) {
-          el.innerHTML = `<svg viewBox="0 0 24 24" fill="#E899A8" class="w-full h-full"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+          el.innerHTML = `<svg viewBox="0 0 24 24" fill="#FFD1DC" class="w-full h-full drop-shadow-xs"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
         } else {
-          // Cute minimal tulip outline inspired by the video background
-          el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#E28A9B" stroke-width="1.8" class="w-full h-full"><path d="M12 22V12M12 12C8.5 12 6 9.5 6 6V3l3 2 3-3 3 3 3-2v3c0 3.5-2.5 6-6 6z"/><path d="M12 17c-2.5 0-4.5-1.5-5-3.5M12 15c2.5 0 4.5-1.5 5-3.5"/></svg>`;
+          // Warm golden sunset firefly / dust mote
+          el.innerHTML = `<div class="w-full h-full rounded-full bg-[#FFE9A8] shadow-[0_0_8px_#FFE9A8]"></div>`;
         }
         container.appendChild(el);
       }
@@ -1238,18 +1519,29 @@
         card.className = "polaroid-card rounded-sm flex flex-col justify-between";
         card.style.transform = `rotate(${mem.rotation || "0deg"})`;
 
-        const mediaHtml = mem.image
-          ? `<img src="${mem.image}" alt="Memory photo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="hidden w-full h-full">${getRomanticIllustrationSVG(mem.illustrationType)}</div>`
-          : getRomanticIllustrationSVG(mem.illustrationType);
+        const imgSrc = (mem.image || "").trim();
+        const mediaWrapper = document.createElement("div");
+        mediaWrapper.className = "w-full aspect-[4/3] bg-rose-50 overflow-hidden rounded-xs mb-4 relative";
 
-        card.innerHTML = `
-          <div class="w-full aspect-[4/3] bg-rose-50 overflow-hidden rounded-xs mb-4 relative">
-            ${mediaHtml}
-          </div>
-          <p class="font-hand text-xl sm:text-2xl text-[#4A252C] text-center leading-snug px-1">
-            ${escapeHtml(mem.caption)}
-          </p>
-        `;
+        if (imgSrc) {
+          const imgEl = document.createElement("img");
+          imgEl.src = imgSrc;
+          imgEl.alt = "Memory photo";
+          imgEl.className = "w-full h-full object-cover";
+          imgEl.onerror = () => {
+            mediaWrapper.innerHTML = getRomanticIllustrationSVG(mem.illustrationType);
+          };
+          mediaWrapper.appendChild(imgEl);
+        } else {
+          mediaWrapper.innerHTML = getRomanticIllustrationSVG(mem.illustrationType);
+        }
+
+        const captionEl = document.createElement("p");
+        captionEl.className = "font-hand text-xl sm:text-2xl text-[#4A252C] text-center leading-snug px-1";
+        captionEl.textContent = mem.caption || "";
+
+        card.appendChild(mediaWrapper);
+        card.appendChild(captionEl);
         grid.appendChild(card);
       });
     }
@@ -1259,50 +1551,55 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
-
-    document.getElementById("celebrate-again-btn").addEventListener("click", () => {
-      playChime(["C5", "E5", "G5", "C6"]);
-      launchConfetti(130);
-    });
-
-    document.getElementById("replay-all-btn").addEventListener("click", () => {
-      candlesBlown = false;
-      document.querySelectorAll(".candle-flame").forEach((fl) => fl.classList.remove("hidden"));
-      document.querySelectorAll(".candle-smoke").forEach((sm) => {
-        sm.classList.add("hidden");
-        sm.classList.remove("smoke-puff");
-      });
-      document.getElementById("cake-birthday-heading").classList.add("opacity-0", "translate-y-2");
-      document.getElementById("cake-badge-text").textContent = "Make a wish & blow out the candles!";
-      document.getElementById("blow-candles-btn").classList.remove("hidden");
-      document.getElementById("cake-next-btn").classList.add("hidden");
-      document.getElementById("padlock-shackle").removeAttribute("transform");
-      pinBoxes.forEach((b) => {
-        b.value = "";
-        b.classList.remove("border-emerald-500", "bg-emerald-50/60");
-      });
-      goToStep(1);
-      setTimeout(() => pinBoxes[0].focus(), 100);
-    });
 
     /*************************************************************************
-     * 10. SYNC UI WITH GIFT DATA & CUSTOMIZE DRAWER LOGIC
+     * 10. CUSTOMIZER DRAWER & 7-DIGIT ADMIN GATE (CODE: 5044640)
      *************************************************************************/
-    function applyGiftDataToUI() {
-      document.getElementById("lock-subtitle-display").textContent = giftData.lockSubtitle || "to my favorite person";
-      document.getElementById("lock-hint-text").textContent = `Hint: ${giftData.hint || "123456"}`;
-      document.getElementById("cake-nickname-display").textContent = giftData.nickname || "My Gem";
-      document.getElementById("scratch-reveal-text").textContent = giftData.scratchMessage || "you're my favorite person";
-      document.getElementById("final-letter-body").textContent = giftData.letterBody || DEFAULT_GIFT_DATA.letterBody;
-      document.getElementById("final-letter-signoff").textContent = giftData.letterSignoff || "Forever yours ❤️";
-      renderPolaroids();
-    }
-
-    // Drawer Open / Close
+    const ADMIN_CUSTOMIZE_CODE = "5044640";
+    const adminGateModal = document.getElementById("admin-gate-modal");
+    const adminGateCard = document.getElementById("admin-gate-card");
+    const adminCodeInput = document.getElementById("admin-code-input");
+    const adminGateError = document.getElementById("admin-gate-error");
     const drawer = document.getElementById("customizer-drawer");
     const backdrop = document.getElementById("customizer-backdrop");
+
+    function openAdminGate() {
+      adminCodeInput.value = "";
+      adminGateError.classList.add("hidden");
+      adminGateModal.classList.remove("hidden");
+      adminGateModal.classList.add("flex");
+      setTimeout(() => adminCodeInput.focus(), 60);
+    }
+
+    function closeAdminGate() {
+      adminGateModal.classList.add("hidden");
+      adminGateModal.classList.remove("flex");
+    }
+
+    document.getElementById("admin-gate-cancel").addEventListener("click", closeAdminGate);
+    adminGateModal.addEventListener("click", (e) => {
+      if (e.target === adminGateModal) closeAdminGate();
+    });
+
+    document.getElementById("admin-gate-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (adminCodeInput.value.trim() === ADMIN_CUSTOMIZE_CODE) {
+        playChime(["C5", "E5", "G5"]);
+        closeAdminGate();
+        openCustomizer();
+      } else {
+        playChime(["E4", "Eb4"], "16n");
+        adminGateError.classList.remove("hidden");
+        adminGateCard.classList.remove("animate-shake");
+        void adminGateCard.offsetWidth;
+        adminGateCard.classList.add("animate-shake");
+        adminCodeInput.value = "";
+        adminCodeInput.focus();
+      }
+    });
 
     function openCustomizer() {
       // Populate form fields
@@ -1315,57 +1612,126 @@
       document.getElementById("edit-letter-body").value = giftData.letterBody;
       document.getElementById("edit-letter-signoff").value = giftData.letterSignoff;
 
-      // Render memory editors
+      // Render Polaroid memory editor cards inside memContainer
       const memContainer = document.getElementById("edit-memories-container");
       memContainer.innerHTML = "";
+
       giftData.memories.forEach((mem, idx) => {
-        const itemDiv = document.createElement("div");
-        itemDiv.className = "p-3 bg-white rounded-xl border border-rose-100 space-y-2";
-        itemDiv.innerHTML = `
+        const item = document.createElement("div");
+        item.className = "p-3.5 bg-white rounded-xl border border-rose-200/80 space-y-2.5 shadow-2xs";
+
+        const isDataUrl = (mem.image || "").startsWith("data:");
+        const urlInputValue = isDataUrl ? "" : (mem.image || "");
+
+        item.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-rosewood">Polaroid #${idx + 1}</span>
-            <label class="cursor-pointer text-xs font-semibold text-rose-600 hover:text-rosewood bg-rose-50 px-2.5 py-1 rounded-lg">
-              📷 Upload Photo
-              <input type="file" accept="image/*" data-mem-idx="${idx}" class="hidden mem-file-input" />
-            </label>
+            <span class="text-xs font-bold text-rosewood">Memory #${idx + 1}</span>
+            ${mem.image ? `<button type="button" data-clear-img="${idx}" class="text-[11px] text-rose-500 hover:underline">Remove photo</button>` : ""}
           </div>
-          <input type="text" data-mem-caption="${idx}" value="${escapeHtml(mem.caption)}" placeholder="Write a sweet caption..." class="w-full px-3 py-1.5 rounded-lg border border-rose-200 text-xs focus:outline-none focus:border-rosewood" />
-          ${mem.image ? `<div class="flex items-center justify-between text-[11px] text-emerald-700"><span>✓ Custom photo attached</span><button type="button" data-clear-img="${idx}" class="text-rose-500 underline">Remove photo</button></div>` : `<p class="text-[11px] text-rosewood/50">Using cute default illustration</p>`}
+          ${mem.image ? `<div class="w-full h-28 rounded-lg overflow-hidden border border-rose-100 bg-rose-50"><img src="${mem.image}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" /></div>` : ""}
+          <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-dashed border-rose-300 bg-rose-50/50 hover:bg-rose-50 cursor-pointer text-xs text-rosewood font-medium transition">
+            <span>📷 ${mem.image ? "Change Photo" : "Upload Photo (JPG, PNG, HEIC)"}</span>
+            <input type="file" accept="image/*,.heic,.heif" data-mem-idx="${idx}" class="hidden mem-file-input" />
+          </label>
+          <input type="url" data-mem-url="${idx}" value="${escapeHtml(urlInputValue)}" placeholder="Or paste an image URL (https://...)" class="w-full px-3 py-1.5 rounded-lg border border-rose-200 text-xs focus:outline-none focus:border-rosewood" />
+          <input type="text" data-mem-caption="${idx}" value="${escapeHtml(mem.caption)}" placeholder="Handwritten caption..." class="w-full px-3 py-1.5 rounded-lg border border-rose-200 text-xs focus:outline-none focus:border-rosewood" />
         `;
-        memContainer.appendChild(itemDiv);
+        memContainer.appendChild(item);
       });
 
-      // Handle image uploads via FileReader (resized for smooth localStorage & export)
+      // Handle image uploads (including iPhone .HEIC/.HEIF native + fallback conversion)
       memContainer.querySelectorAll(".mem-file-input").forEach((input) => {
-        input.addEventListener("change", (e) => {
-          const file = e.target.files[0];
+        input.addEventListener("change", async (e) => {
+          const originalFile = e.target.files[0];
           const idx = Number(e.target.dataset.memIdx);
-          if (!file) return;
+          if (!originalFile) return;
 
-          const reader = new FileReader();
-          reader.onload = (ev) => {
+          // Sync any unsaved form edits before refreshing the drawer preview
+          syncFormInputsToGiftData();
+
+          const compressToDataUrl = (sourceImgOrBitmap, width, height) => {
+            const maxW = 720;
+            const scale = Math.min(1, maxW / width);
+            const offCanvas = document.createElement("canvas");
+            offCanvas.width = Math.round(width * scale);
+            offCanvas.height = Math.round(height * scale);
+            offCanvas.getContext("2d").drawImage(sourceImgOrBitmap, 0, 0, offCanvas.width, offCanvas.height);
+            return offCanvas.toDataURL("image/jpeg", 0.78);
+          };
+
+          const decodeBlobToDataUrl = (blob) => new Promise((resolve, reject) => {
+            const objectUrl = URL.createObjectURL(blob);
             const img = new Image();
             img.onload = () => {
-              const maxW = 700;
-              const scale = Math.min(1, maxW / img.width);
-              const offCanvas = document.createElement("canvas");
-              offCanvas.width = img.width * scale;
-              offCanvas.height = img.height * scale;
-              offCanvas.getContext("2d").drawImage(img, 0, 0, offCanvas.width, offCanvas.height);
-              giftData.memories[idx].image = offCanvas.toDataURL("image/jpeg", 0.82);
-              openCustomizer(); // refresh preview status
-              showToast(`Photo #${idx + 1} added! 📸`);
+              try {
+                const dataUrl = compressToDataUrl(img, img.width, img.height);
+                URL.revokeObjectURL(objectUrl);
+                resolve(dataUrl);
+              } catch (err) {
+                URL.revokeObjectURL(objectUrl);
+                reject(err);
+              }
             };
-            img.src = ev.target.result;
-          };
-          reader.readAsDataURL(file);
+            img.onerror = async () => {
+              URL.revokeObjectURL(objectUrl);
+              if (typeof createImageBitmap === "function") {
+                try {
+                  const bitmap = await createImageBitmap(blob);
+                  const dataUrl = compressToDataUrl(bitmap, bitmap.width, bitmap.height);
+                  if (bitmap.close) bitmap.close();
+                  resolve(dataUrl);
+                  return;
+                } catch (bmErr) {
+                  reject(bmErr);
+                  return;
+                }
+              }
+              reject(new Error("Image decode failed"));
+            };
+            img.src = objectUrl;
+          });
+
+          try {
+            // 1. Try native browser decoding first (works on Safari/iOS even for newer iOS 18 HEIC files)
+            const dataUrl = await decodeBlobToDataUrl(originalFile);
+            giftData.memories[idx].image = dataUrl;
+            saveGiftData();
+            renderPolaroids();
+            openCustomizer();
+            showToast(`Photo #${idx + 1} loaded! 📸`);
+          } catch (_) {
+            // 2. If native decode fails (e.g., Chrome/Windows with .HEIC), try heic2any
+            const isHeic = /\.heic$/i.test(originalFile.name) || /\.heif$/i.test(originalFile.name) || originalFile.type === "image/heic" || originalFile.type === "image/heif";
+            if (isHeic && typeof heic2any !== "undefined") {
+              try {
+                showToast(`Converting iPhone HEIC photo #${idx + 1}... ⏳`);
+                const convertedBlob = await heic2any({ blob: originalFile, toType: "image/jpeg", quality: 0.85 });
+                const singleBlob = Array.isArray(convertedBlob) ? convertedBlob[0] : convertedBlob;
+                const dataUrl = await decodeBlobToDataUrl(singleBlob);
+                giftData.memories[idx].image = dataUrl;
+                saveGiftData();
+                renderPolaroids();
+                openCustomizer();
+                showToast(`Photo #${idx + 1} loaded! 📸`);
+                return;
+              } catch (heicErr) {
+                console.warn("HEIC fallback notice:", heicErr);
+                showToast("⚠️ Newer iPhone HEIC format isn't supported in this browser — screenshot the photo or export as JPG!");
+                return;
+              }
+            }
+            showToast("⚠️ Browser couldn't decode this image. Please try JPG, PNG, or WebP!");
+          }
         });
       });
 
       memContainer.querySelectorAll("[data-clear-img]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          syncFormInputsToGiftData();
           const idx = Number(btn.dataset.clearImg);
           giftData.memories[idx].image = "";
+          saveGiftData();
+          renderPolaroids();
           openCustomizer();
         });
       });
@@ -1385,13 +1751,13 @@
       }, 300);
     }
 
-    document.getElementById("open-customizer-btn").addEventListener("click", openCustomizer);
+    document.getElementById("open-customizer-btn").addEventListener("click", openAdminGate);
     document.getElementById("close-customizer-btn").addEventListener("click", closeCustomizer);
     backdrop.addEventListener("click", closeCustomizer);
 
-    document.getElementById("save-customizer-btn").addEventListener("click", () => {
+    function syncFormInputsToGiftData() {
       const rawCode = document.getElementById("edit-passcode").value.replace(/\D/g, "");
-      giftData.passcode = rawCode.length === 6 ? rawCode : "123456";
+      giftData.passcode = rawCode.length === 6 ? rawCode : giftData.passcode;
       giftData.hint = document.getElementById("edit-hint").value.trim() || "123456";
       giftData.lockSubtitle = document.getElementById("edit-lock-subtitle").value.trim() || "to my favorite person";
       giftData.nickname = document.getElementById("edit-nickname").value.trim() || "My Gem";
@@ -1403,13 +1769,24 @@
       giftData.letterBody = document.getElementById("edit-letter-body").value.trim();
       giftData.letterSignoff = document.getElementById("edit-letter-signoff").value.trim();
 
+      document.querySelectorAll("[data-mem-url]").forEach((inp) => {
+        const idx = Number(inp.dataset.memUrl);
+        const urlVal = inp.value.trim();
+        if (giftData.memories[idx] && urlVal) {
+          giftData.memories[idx].image = urlVal;
+        }
+      });
+
       document.querySelectorAll("[data-mem-caption]").forEach((inp) => {
         const idx = Number(inp.dataset.memCaption);
         if (giftData.memories[idx]) {
           giftData.memories[idx].caption = inp.value.trim();
         }
       });
+    }
 
+    document.getElementById("save-customizer-btn").addEventListener("click", () => {
+      syncFormInputsToGiftData();
       saveGiftData();
       applyGiftDataToUI();
       if (currentStep === 4) initScratchCard();
@@ -1429,7 +1806,10 @@
     document.getElementById("export-html-btn").addEventListener("click", () => {
       document.getElementById("save-customizer-btn").click();
       const docClone = document.documentElement.cloneNode(true);
+      // Remove any previously injected data scripts so only the latest giftData is baked in
+      docClone.querySelectorAll("script[data-baked-gift]").forEach((s) => s.remove());
       const injectScript = document.createElement("script");
+      injectScript.setAttribute("data-baked-gift", "true");
       injectScript.textContent = `window.__CUSTOM_GIFT_DATA__ = ${JSON.stringify(giftData)};`;
       docClone.querySelector("head").prepend(injectScript);
 
