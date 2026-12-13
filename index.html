@@ -261,6 +261,9 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between relative selection:bg-rose-200 selection:text-rosewood">
 
+  <!-- Background Music Audio Player -->
+  <audio id="bg-music" src="./music/vacation.mp3" loop preload="auto"></audio>
+
   <!-- Alive Sunset Beach Hugging Illustration + Ambient Floating Hearts Background -->
   <div id="ambient-bg" class="ambient-bg" aria-hidden="true">
     <svg id="sunset-beach-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full object-cover">
@@ -424,7 +427,7 @@
 
     <div class="ml-auto flex items-center gap-2 pointer-events-auto">
       <!-- Sound Effects Toggle -->
-      <button id="sound-toggle-btn" title="Toggle Gentle Chimes" class="p-2.5 rounded-full bg-white/80 hover:bg-white text-rosewood shadow-sm border border-rose-100 transition active:scale-95 flex items-center justify-center">
+      <button id="sound-toggle-btn" title="Toggle Background Music & Chimes" class="p-2.5 rounded-full bg-white/80 hover:bg-white text-rosewood shadow-sm border border-rose-100 transition active:scale-95 flex items-center justify-center">
         <svg id="sound-icon-on" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
         </svg>
@@ -671,7 +674,56 @@
     </section>
 
     <!-- =========================================================
-         STEP 5: POLAROID MEMORY SCRAPBOOK & LOVE LETTER (Video End)
+         STEP 5: POPPING HEARTS MINI-GAME (Interactive & Dynamic)
+    ========================================================== -->
+    <section id="step-5-game" class="hidden w-full max-w-xl mx-auto text-center transition-all duration-700 opacity-0 scale-95">
+      <div class="bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-9 shadow-[0_20px_50px_rgba(107,29,47,0.1)] border border-white">
+        <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-rose-100/90 text-rosewood text-xs font-semibold mb-3 shadow-sm">
+          <span>💖</span>
+          <span>Pop 10 Hearts to Advance!</span>
+        </div>
+        <h3 class="font-script text-3xl sm:text-4xl text-rosewood mb-1">
+          Heart Popper Challenge
+        </h3>
+        <p class="text-xs sm:text-sm text-rosewood/70 mb-4">
+          Tap the floating hearts as they speed up! Reach score 10 to win.
+        </p>
+
+        <!-- Scoreboard Bar -->
+        <div class="flex items-center justify-between bg-rose-50/80 px-5 py-2.5 rounded-2xl border border-rose-100 mb-4 text-sm font-bold text-rosewood">
+          <span>Score: <span id="game-score" class="text-rose-600 text-lg">0</span> / 10</span>
+          <span>Speed: <span id="game-speed-level" class="text-amber-600">Level 1</span> ⚡</span>
+        </div>
+
+        <!-- Interactive Game Arena -->
+        <div id="game-arena" class="relative mx-auto w-full max-w-[400px] h-[300px] rounded-2xl overflow-hidden shadow-inner border-2 border-rose-100 bg-gradient-to-br from-[#FFFDFC] via-[#FFF3F6] to-[#F9E8F2] select-none cursor-pointer">
+          <!-- Start Overlay -->
+          <div id="game-start-overlay" class="absolute inset-0 bg-black/10 backdrop-blur-2xs flex flex-col items-center justify-center p-6 z-20">
+            <p class="font-script text-3xl text-rosewood font-bold mb-2">Ready to Play?</p>
+            <p class="text-xs text-rosewood/80 mb-5 text-center">Tap floating hearts before they float away. They get faster with every point!</p>
+            <button id="start-game-btn" type="button" class="px-7 py-3 rounded-full bg-gradient-to-r from-[#6B1D2F] to-[#9E334B] text-white font-semibold text-sm shadow-lg shadow-rose-900/20 hover:scale-105 active:scale-95 transition">
+              🎮 Start Heart Game
+            </button>
+          </div>
+
+          <!-- Win Overlay -->
+          <div id="game-win-overlay" class="absolute inset-0 bg-white/95 backdrop-blur-md flex flex-col items-center justify-center p-6 z-20 hidden">
+            <span class="text-5xl mb-2 animate-bounce">🏆💖✨</span>
+            <h4 class="font-script text-4xl font-bold text-rosewood mb-2">You Won My Heart!</h4>
+            <p class="text-xs sm:text-sm text-rosewood/80 mb-6 text-center">
+              You popped all 10 hearts like a true champion! Proceed to our memories.
+            </p>
+            <button id="game-next-step-btn" type="button" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#6B1D2F] to-[#9E334B] text-white font-semibold text-sm shadow-lg shadow-rose-900/20 hover:scale-105 active:scale-95 transition flex items-center gap-2">
+              <span>See Our Memories</span>
+              <span>📸</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STEP 6: POLAROID MEMORY SCRAPBOOK & LOVE LETTER (Video End)
     ========================================================== -->
     <section id="step-5-scrapbook" class="hidden w-full max-w-4xl mx-auto transition-all duration-700 opacity-0">
       <div class="text-center mb-8 sm:mb-10 bg-white/75 backdrop-blur-md rounded-3xl py-5 px-6 max-w-xl mx-auto border border-white/70 shadow-lg">
@@ -856,40 +908,65 @@
     /*************************************************************************
      * 1. DEFAULT GIFT DATA, PERSISTENCE & AUDIO HELPERS
      *************************************************************************/
-    const STORAGE_KEY = "birthday_love_gift_v1";
+    const STORAGE_KEY = "birthday_love_gift_v3";
 
     const DEFAULT_GIFT_DATA = {
-      passcode: "123456",
-      hint: "Try 123456 (or edit in Customize Gift!)",
-      lockSubtitle: "to my favorite person",
-      nickname: "My Gem",
+      passcode: "131200",
+      hint: "Try mmm..you birthday maybe ",
+      lockSubtitle: "to my world",
+      nickname: "My Big baby😊",
       typewriterLines: [
-        "hi my gem 💕",
-        "I made you something special...",
+        "hi mami 💕",
+        "I made you something...",
+        "I hope you like it...",
         "ready? take a deep breath ✨"
       ],
-      scratchMessage: "you're my favorite person",
+      scratchMessage: "My heart beats to the rhythm of knowing you are mine, Te amo mi amor ❤️",
       memories: [
         {
-          image: "",
+          image: "./image/1.jpeg",
           illustrationType: "sunset",
-          caption: "I still think about that night you stayed up until I finally exhaled.",
+          caption: "I remember we were bored on this day, but we decided to get bored together and it was the best day ever",
           rotation: "-2deg"
         },
         {
-          image: "",
+          image: "./image/2.jpeg",
           illustrationType: "cozy",
-          caption: "You made tea, rubbed my back, and let the silence do its thing.",
+          caption: "Its a memory hayo but chimbondionao😂",
           rotation: "2deg"
         },
         {
-          image: "",
+          image: "./image/3.jpeg",
           illustrationType: "stargazing",
-          caption: "Then you sent that dumb little check-in text before my meeting.",
+          caption: "That radiant, sun-kissed smile",
           rotation: "-1.5deg"
+        },
+        {
+          image: "./image/4.jpeg",
+          illustrationType: "sunset",
+          caption: "Sitting back, relaxing and feeling completely at home with you... literally my favorite place to be",
+          rotation: "1.8deg"
+        },
+        {
+          image: "./image/5.jpeg",
+          illustrationType: "cozy",
+          caption: "Looking effortlessly beautiful",
+          rotation: "-2.2deg"
+        },
+        {
+          image: "./image/6.jpeg",
+          illustrationType: "stargazing",
+          caption: "Futi futi I got in the picture😁.",
+          rotation: "1.5deg"
+        },
+        {
+          image: "./image/7.jpeg",
+          illustrationType: "sunset",
+          caption: "Sweet, warm and unforgettable",
+          rotation: "-1.8deg"
         }
       ],
-      letterBody: "Happy birthday to the person who makes every ordinary day feel magical. Thank you for your laugh, your kindness, and every late-night talk. Here’s to many more birthdays together!",
+      letterBody: "Usuku lokuzalwa oluhle kulowo owenza impilo yansuku zonke ibe yisimanga. Ngiyabonga ngohleko lwakho, ngenhliziyo yakho elomusa, langezingxoxo zethu zobusuku obude. Here’s to many more birthdays together! Ngiyakuthanda kakhulu💋",
       letterSignoff: "Forever yours ❤️"
     };
 
@@ -912,6 +989,27 @@
     let currentStep = 1;
     let soundEnabled = false;
     let synth = null;
+    const bgMusic = document.getElementById("bg-music");
+    if (bgMusic) bgMusic.volume = 0.45;
+
+    function syncSoundIcons() {
+      document.getElementById("sound-icon-on").classList.toggle("hidden", !soundEnabled);
+      document.getElementById("sound-icon-off").classList.toggle("hidden", soundEnabled);
+    }
+
+    async function startBackgroundMusicOnInteraction() {
+      if (!bgMusic || soundEnabled) return;
+      try {
+        await bgMusic.play();
+        soundEnabled = true;
+        syncSoundIcons();
+      } catch (e) {
+        // Ignore if blocked
+      }
+    }
+
+    window.addEventListener("pointerdown", startBackgroundMusicOnInteraction, { once: true });
+    window.addEventListener("keydown", startBackgroundMusicOnInteraction, { once: true });
 
     function saveGiftData() {
       try {
@@ -956,14 +1054,22 @@
       }
     }
 
-    document.getElementById("sound-toggle-btn").addEventListener("click", async () => {
+    document.getElementById("sound-toggle-btn").addEventListener("click", async (e) => {
+      e.stopPropagation();
       soundEnabled = !soundEnabled;
-      document.getElementById("sound-icon-on").classList.toggle("hidden", !soundEnabled);
-      document.getElementById("sound-icon-off").classList.toggle("hidden", soundEnabled);
-      if (soundEnabled && typeof Tone !== "undefined") {
-        await Tone.start();
-        playChime(["E5", "G5", "B5"]);
-        showToast("Gentle chimes enabled 🔔");
+      syncSoundIcons();
+      if (soundEnabled) {
+        if (bgMusic) {
+          try { await bgMusic.play(); } catch (_) {}
+        }
+        if (typeof Tone !== "undefined") {
+          await Tone.start();
+          playChime(["E5", "G5", "B5"]);
+        }
+        showToast("Music & gentle chimes enabled 🎵");
+      } else {
+        if (bgMusic) bgMusic.pause();
+        showToast("Music paused 🔇");
       }
     });
 
@@ -1126,10 +1232,11 @@
         document.getElementById("step-2-cake"),
         document.getElementById("step-3-typewriter"),
         document.getElementById("step-4-scratch"),
+        document.getElementById("step-5-game"),
         document.getElementById("step-5-scrapbook")
       ];
 
-      const stepNames = ["", "Secret Vault", "Make a Wish 🎂", "Love Notes 💌", "Scratch Card ✨", "Our Memories 📸"];
+      const stepNames = ["", "Secret Vault", "Make a Wish 🎂", "Love Notes 💌", "Scratch Card ✨", "Heart Game 💖", "Our Memories 📸"];
       const stepIndicator = document.getElementById("step-indicator");
       const stepLabel = document.getElementById("step-label");
 
@@ -1156,6 +1263,8 @@
         }
       });
 
+      if (stepNum === 5) initHeartGame();
+      if (stepNum === 6) renderPolaroids();
       currentStep = stepNum;
 
       if (stepNum === 3) startTypewriterSequence();
@@ -1443,7 +1552,137 @@
     });
 
     /*************************************************************************
-     * 9. STEP 5: POLAROID SCRAPBOOK RENDERING & ROMANTIC SVG ILLUSTRATIONS
+     * 8.5. STEP 5: POPPING HEARTS MINI-GAME (Interactive & Dynamic Speed)
+     *************************************************************************/
+    let gameScore = 0;
+    let gameActive = false;
+    let heartSpawnInterval = null;
+    let activeHearts = [];
+
+    function initHeartGame() {
+      gameScore = 0;
+      gameActive = false;
+      document.getElementById("game-score").textContent = "0";
+      document.getElementById("game-speed-level").textContent = "Level 1";
+      document.getElementById("game-start-overlay").classList.remove("hidden");
+      document.getElementById("game-win-overlay").classList.add("hidden");
+      clearAllGameHearts();
+    }
+
+    function clearAllGameHearts() {
+      if (heartSpawnInterval) clearInterval(heartSpawnInterval);
+      activeHearts.forEach(h => h.el.remove());
+      activeHearts = [];
+    }
+
+    function startGamePlay() {
+      if (gameActive) return;
+      gameActive = true;
+      gameScore = 0;
+      document.getElementById("game-score").textContent = "0";
+      document.getElementById("game-start-overlay").classList.add("hidden");
+      playChime(["C5", "E5", "G5"]);
+
+      spawnGameHeart();
+      heartSpawnInterval = setInterval(() => {
+        if (!gameActive) return;
+        spawnGameHeart();
+      }, 900);
+    }
+
+    function spawnGameHeart() {
+      if (!gameActive) return;
+      const arena = document.getElementById("game-arena");
+      if (!arena) return;
+
+      const heartEl = document.createElement("div");
+      const emojis = ["💖", "💗", "💓", "💘", "💝", "✨", "❤️"];
+      const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+      const baseDuration = Math.max(1.1, 3.6 - (gameScore * 0.22));
+
+      heartEl.className = "absolute cursor-pointer select-none transition-transform hover:scale-125 active:scale-95 flex items-center justify-center";
+      heartEl.style.fontSize = `${28 + Math.random() * 14}px`;
+      heartEl.innerHTML = emoji;
+
+      const maxX = Math.max(50, arena.clientWidth - 50);
+      const startX = Math.max(10, Math.random() * maxX);
+      heartEl.style.left = `${startX}px`;
+      heartEl.style.bottom = `-40px`;
+      heartEl.style.zIndex = "10";
+
+      arena.appendChild(heartEl);
+
+      const heartObj = { el: heartEl };
+      activeHearts.push(heartObj);
+
+      const anim = heartEl.animate([
+        { transform: `translateY(0px) rotate(0deg)` },
+        { transform: `translateY(-300px) rotate(${ (Math.random() - 0.5) * 60 }deg)` }
+      ], {
+        duration: baseDuration * 1000,
+        easing: "linear"
+      });
+
+      anim.onfinish = () => {
+        heartEl.remove();
+        activeHearts = activeHearts.filter(h => h !== heartObj);
+      };
+
+      const popAction = (e) => {
+        e.stopPropagation();
+        if (!gameActive) return;
+        popActionEffect(heartEl, startX, Math.max(20, arena.clientHeight - 100));
+        heartEl.remove();
+        activeHearts = activeHearts.filter(h => h !== heartObj);
+
+        gameScore++;
+        document.getElementById("game-score").textContent = gameScore;
+
+        const lvl = Math.min(5, Math.floor(gameScore / 2) + 1);
+        document.getElementById("game-speed-level").textContent = `Level ${lvl}`;
+        playChime(["E5", "G5", "C6"], "32n");
+
+        if (gameScore >= 10) {
+          winHeartGame();
+        }
+      };
+
+      heartEl.addEventListener("pointerdown", popAction);
+    }
+
+    function popActionEffect(targetEl, x, y) {
+      const arena = document.getElementById("game-arena");
+      if (!arena) return;
+      const burst = document.createElement("div");
+      burst.className = "absolute pointer-events-none text-xl font-bold text-rose-600 animate-ping";
+      burst.style.left = `${x}px`;
+      burst.style.top = `${y}px`;
+      burst.textContent = "+1✨";
+      arena.appendChild(burst);
+      setTimeout(() => burst.remove(), 600);
+    }
+
+    function winHeartGame() {
+      gameActive = false;
+      if (heartSpawnInterval) clearInterval(heartSpawnInterval);
+      activeHearts.forEach(h => h.el.remove());
+      activeHearts = [];
+
+      playChime(["C5", "E5", "G5", "C6", "E6"]);
+      launchConfetti(150);
+
+      document.getElementById("game-win-overlay").classList.remove("hidden");
+    }
+
+    document.getElementById("start-game-btn").addEventListener("click", startGamePlay);
+    document.getElementById("game-next-step-btn").addEventListener("click", () => {
+      playChime(["E5", "G5", "C6"]);
+      goToStep(6);
+    });
+
+    /*************************************************************************
+     * 9. STEP 6: POLAROID SCRAPBOOK RENDERING & ROMANTIC SVG ILLUSTRATIONS
      *************************************************************************/
     function getRomanticIllustrationSVG(type) {
       if (type === "sunset") {
@@ -1526,7 +1765,7 @@
         if (imgSrc) {
           const imgEl = document.createElement("img");
           imgEl.src = imgSrc;
-          imgEl.alt = "Memory photo";
+          imgEl.alt = mem.caption || "Memory photo";
           imgEl.className = "w-full h-full object-cover";
           imgEl.onerror = () => {
             mediaWrapper.innerHTML = getRomanticIllustrationSVG(mem.illustrationType);
@@ -1628,12 +1867,12 @@
             <span class="text-xs font-bold text-rosewood">Memory #${idx + 1}</span>
             ${mem.image ? `<button type="button" data-clear-img="${idx}" class="text-[11px] text-rose-500 hover:underline">Remove photo</button>` : ""}
           </div>
-          ${mem.image ? `<div class="w-full h-28 rounded-lg overflow-hidden border border-rose-100 bg-rose-50"><img src="${mem.image}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" /></div>` : ""}
+          ${mem.image ? `<div class="w-full h-28 rounded-lg overflow-hidden border border-rose-100 bg-rose-50"><img src="${escapeHtml(mem.image)}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" /></div>` : ""}
           <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-dashed border-rose-300 bg-rose-50/50 hover:bg-rose-50 cursor-pointer text-xs text-rosewood font-medium transition">
             <span>📷 ${mem.image ? "Change Photo" : "Upload Photo (JPG, PNG, HEIC)"}</span>
             <input type="file" accept="image/*,.heic,.heif" data-mem-idx="${idx}" class="hidden mem-file-input" />
           </label>
-          <input type="url" data-mem-url="${idx}" value="${escapeHtml(urlInputValue)}" placeholder="Or paste an image URL (https://...)" class="w-full px-3 py-1.5 rounded-lg border border-rose-200 text-xs focus:outline-none focus:border-rosewood" />
+          <input type="text" data-mem-url="${idx}" value="${escapeHtml(urlInputValue)}" placeholder="Or paste an image path/URL (./image/1.jpeg)" class="w-full px-3 py-1.5 rounded-lg border border-rose-200 text-xs focus:outline-none focus:border-rosewood" />
           <input type="text" data-mem-caption="${idx}" value="${escapeHtml(mem.caption)}" placeholder="Handwritten caption..." class="w-full px-3 py-1.5 rounded-lg border border-rose-200 text-xs focus:outline-none focus:border-rosewood" />
         `;
         memContainer.appendChild(item);
